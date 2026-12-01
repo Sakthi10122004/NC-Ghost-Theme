@@ -78,7 +78,7 @@
 
     <div class="blog-grid" id="blogGrid">
         <!-- Ghost Dynamic Posts Loop -->
-        {{#get "posts" filter="tag:blog" limit="all" include="authors,tags" order="published_at desc"}}
+        {{#get "posts" filter="tag:blog" limit="100" include="authors,tags" order="published_at desc"}}
         {{#foreach posts}}
         <!-- Unified Post Card -->
         <article class="post-card"

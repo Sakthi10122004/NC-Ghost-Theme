@@ -2,8 +2,7 @@
 
     <!-- Hero Section -->
     <section class="cnc-hero"
-        style="background-image: url('{{#if feature_image}}{{feature_image}}{{else}}{{asset "
-        carousel/1.jpg"}}{{/if}}');">
+        style="background-image: url('{{#if feature_image}}{{feature_image}}{{/if}}');">
         <h1>{{title}}</h1>
         <div class="cnc-hero-subtitle">{{content}}</div>
     </section>
@@ -109,7 +108,7 @@
             <h2 class="partners-title" style="font-size: 50px; margin-bottom: 50px;">Our Partners</h2>
 
             <div class="partners-grid">
-                {{#get "posts" filter="tag:hash-sec-cnc-partners" order="published_at asc"}}
+                {{#get "posts" filter="tag:hash-sec-cnc-partners" order="published_at asc" limit="100"}}
                 {{#foreach posts}}
                 <div class="partner-card">
                     {{#if feature_image}}

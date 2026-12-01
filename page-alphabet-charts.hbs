@@ -23,7 +23,7 @@
             <div class="container">
                 <div class="resource-item-grid-2-col">
                     {{#get "posts" filter="tag:hash-hash-alphabet-chart" order="published_at asc" include="tags"
-                    formats="html"}}
+                    formats="html" limit="100"}}
                     {{#foreach posts}}
                     {{> "icons/resource-item"
                     title=title

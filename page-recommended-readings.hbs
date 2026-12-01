@@ -19,7 +19,7 @@
         <section class="site-section">
             <div class="container">
                 <div class="reading-pill-grid">
-                    {{#get "posts" filter="tag:hash-recommended-reading" order="published_at asc"}}
+                    {{#get "posts" filter="tag:hash-recommended-reading" order="published_at asc" limit="100"}}
                     {{#foreach posts}}
                     <div class="reading-pill">
                         <span class="reading-pill-text">

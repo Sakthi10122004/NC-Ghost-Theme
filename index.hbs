@@ -7,9 +7,8 @@
         </div>
         {{/foreach}}
         {{else}}
-        {{!-- Fallback if no hero posts exist --}}
-        <div class="carousel-slide slide1 active" style="background-image: url('{{asset " home/h5.jpeg"}}');"></div>
-        <div class="carousel-slide slide2" style="background-image: url('{{asset " home/h4.JPG"}}');"></div>
+        {{!-- Fallback if no hero posts exist (no hero images ship with the theme) --}}
+        <div class="carousel-slide slide1 active"></div>
         {{/get}}
     </div>
 
@@ -41,8 +40,6 @@
                 <div class="what-we-do-image">
                     {{#if feature_image}}
                     <img src="{{feature_image}}" alt="{{title}}">
-                    {{else}}
-                    <img src="{{asset " images/ant-aphids.png"}}" alt="Ant and Aphids Illustration">
                     {{/if}}
                 </div>
             </div>
@@ -59,9 +56,7 @@
                         between
                         the two...</p>
                 </div>
-                <div class="what-we-do-image">
-                    <img src="{{asset " images/ant-aphids.png"}}" alt="Ant and Aphids Illustration">
-                </div>
+                <div class="what-we-do-image"></div>
             </div>
         </div>
     </section>
@@ -73,7 +68,7 @@
             <h2 class="four-arms-title" style="font-size: 50px; margin-bottom: 50px;">Our Work</h2>
 
             <div class="four-arms-grid">
-                {{#get "posts" filter="tag:hash-sec-home-our-work" order="published_at asc"}}
+                {{#get "posts" filter="tag:hash-sec-home-our-work" order="published_at asc" limit="100"}}
                 {{#foreach posts}}
                 <div class="arm-card">
                     <div class="arm-card-bg" style="background-image: url('{{feature_image}}');"></div>
@@ -98,7 +93,7 @@
             <h2 class="partners-title" style="font-size: 50px; margin-bottom: 50px;">Our Partners</h2>
 
             <div class="partners-grid">
-                {{#get "posts" filter="tag:hash-sec-home-partners" order="published_at asc"}}
+                {{#get "posts" filter="tag:hash-sec-home-partners" order="published_at asc" limit="100"}}
                 {{#foreach posts}}
                 <a class="partner-card" href="{{#if custom_excerpt}}{{custom_excerpt}}{{else}}{{#if meta_description}}{{meta_description}}{{else}}{{url}}{{/if}}{{/if}}">
                     {{#if feature_image}}

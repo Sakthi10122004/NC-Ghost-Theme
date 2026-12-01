@@ -29,7 +29,7 @@
         <!-- Resource Grid -->
         <div class="sb-grid">
             {{#get "posts" filter="tag:hash-hash-seasonal-bingo" order="published_at asc" include="tags"
-            visibility="all" formats="html"}}
+            visibility="all" formats="html" limit="100"}}
             {{#foreach posts}}
             {{> "icons/resource-item"
             title=title

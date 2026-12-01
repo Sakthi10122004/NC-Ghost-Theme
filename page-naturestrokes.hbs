@@ -28,7 +28,7 @@
     <!-- Resources Section -->
     <div class="ns-grid">
         {{!-- 1. Dynamic Content (Ghost) --}}
-        {{#get "posts" filter="tag:hash-hash-nature-stroke" order="published_at desc" include="tags" formats="html"}}
+        {{#get "posts" filter="tag:hash-hash-nature-stroke" order="published_at desc" include="tags" formats="html" limit="100"}}
         {{#foreach posts}}
         <div class="ns-card">
             <div class="ns-card-img">

@@ -33,7 +33,7 @@
         <!-- Content Section -->
         <div class="bt-grid">
             {{#get "posts" filter="tag:hash-hash-behavior-tales" order="published_at asc" include="tags"
-            formats="html"}}
+            formats="html" limit="100"}}
             {{#foreach posts}}
             <div class="bt-card resource-item-card">
                 <div class="bt-card-img">

@@ -23,7 +23,7 @@
         <section class="site-section">
             <div class="container">
                 <div class="resource-horizontal-list">
-                    {{#get "posts" filter="tag:hash-hash-bingo" order="published_at asc" include="tags" formats="html"}}
+                    {{#get "posts" filter="tag:hash-hash-bingo" order="published_at asc" include="tags" formats="html" limit="100"}}
                     {{#foreach posts}}
                     {{> "icons/resource-item"
                     title=title

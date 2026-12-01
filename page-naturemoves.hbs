@@ -29,7 +29,7 @@
     </div>
 
     <div class="nm-grid resource-item-grid-3-col">
-        {{#get "posts" filter="tag:hash-nature-move" order="published_at desc" include="tags" formats="html"}}
+        {{#get "posts" filter="tag:hash-nature-move" order="published_at desc" include="tags" formats="html" limit="100"}}
         {{#foreach posts}}
         <div class="nm-card resource-item-card">
             <div class="nm-card-img">

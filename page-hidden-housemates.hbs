@@ -30,7 +30,7 @@
     <!-- Resource Grid -->
     <div class="hh-grid">
         {{#get "posts" filter="tag:hash-hash-hidden-housemates" order="published_at asc" include="tags"
-        formats="html"}}
+        formats="html" limit="100"}}
         {{#foreach posts}}
         {{> "icons/resource-item"
         title=title

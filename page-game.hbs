@@ -2,8 +2,7 @@
 
     <!-- Hero Section -->
     <section class="game-hero"
-        style="background-image: url('{{#if feature_image}}{{feature_image}}{{else}}{{asset "
-        carousel/1.jpg"}}{{/if}}');">
+        style="background-image: url('{{#if feature_image}}{{feature_image}}{{/if}}');">
         <h1>{{#if title}}{{title}}{{else}}There's Nothing There: Game{{/if}}</h1>
         <div class="game-hero-description">{{content}}</div>
     </section>
@@ -12,7 +11,7 @@
     <section class="game-preview-section">
         <div class="game-preview-container">
             <div class="game-preview-image">
-                <img src="{{#if feature_image}}{{feature_image}}{{else}}{{asset 'storybooks/storybooks.png'}}{{/if}}"
+                <img src="{{#if feature_image}}{{feature_image}}{{/if}}"
                     alt="{{title}}">
             </div>
         </div>

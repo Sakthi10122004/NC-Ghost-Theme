@@ -30,7 +30,7 @@
         <!-- Resource Grid -->
         <div class="pp-grid">
             {{#get "posts" filter="tag:hash-hash-plant-posters" order="published_at desc" include="tags"
-            formats="html"}}
+            formats="html" limit="100"}}
             {{#foreach posts}}
             <div class="pp-card resource-item-card">
                 <div class="pp-card-img">

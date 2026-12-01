@@ -43,7 +43,7 @@
         <!-- Resource Grid -->
         <div class="ta-grid">
             {{#get "posts" filter="tag:hash-hash-tamil-alphabet" order="published_at asc" include="tags"
-            formats="html"}}
+            formats="html" limit="100"}}
             {{#foreach posts}}
             {{> "icons/resource-item"
             title=title

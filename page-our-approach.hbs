@@ -7,8 +7,7 @@
         {{!-- 1. Hero Section --}}
         <section class="approach-hero">
             <div class="approach-hero-bg"
-                style="background-image: url('{{#if feature_image}}{{feature_image}}{{else}}{{asset "
-                ourapproach/our1.jpg"}}{{/if}}');"></div>
+                style="background-image: url('{{#if feature_image}}{{feature_image}}{{/if}}');"></div>
             <div class="approach-hero-overlay"></div>
             <div class="approach-hero-content">
                 <h1 class="approach-hero-title" data-reveal>{{title}}</h1>
@@ -29,7 +28,7 @@
                     Pillars of Our Program</h2>
                 <div class="pillar-grid">
                     {{#get "posts" filter="tag:hash-sec-approach-pillars" order="published_at asc" include="tags"
-                    formats="html"}}
+                    formats="html" limit="100"}}
                     {{#foreach posts}}
                     <div class="pillar-card resource-item-card" data-reveal>
                         <div class="pillar-image">
