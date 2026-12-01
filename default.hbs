@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="{{@site.locale}}">
+
+<head>
+    <meta charset="utf-8">
+    <title>{{meta_title}}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Oswald:wght@400;500;600;700&family=Playfair+Display:wght@900&family=Poppins:wght@400;600&display=swap"
+        rel="stylesheet">
+
+    {{ghost_head}}
+
+    <!-- FIXED CSS PATHS -->
+    <link rel="stylesheet" href="{{asset 'css/default.css'}}">
+    <link rel="stylesheet" href="{{asset 'css/index.css'}}">
+    <link rel="stylesheet" href="{{asset 'css/about.css'}}">
+    <link rel="stylesheet" href="{{asset 'css/media.css'}}">
+    <link rel="stylesheet" href="{{asset 'css/blog.css'}}">
+    <link rel="stylesheet" href="{{asset 'css/resourcecreation.css'}}">
+    <link rel="stylesheet" href="{{asset 'css/capacity.css'}}">
+    <link rel="stylesheet" href="{{asset 'css/research.css'}}">
+    <link rel="stylesheet" href="{{asset 'css/outreach.css'}}">
+    <link rel="stylesheet" href="{{asset 'css/seasonal-bingos.css'}}">
+    <link rel="stylesheet" href="{{asset 'css/hidden-housemates.css'}}">
+    <link rel="stylesheet" href="{{asset 'css/plant-poster.css'}}">
+    <link rel="stylesheet" href="{{asset 'css/behavior-tales.css'}}">
+    <link rel="stylesheet" href="{{asset 'css/kashmiri-alphabet.css'}}">
+    <link rel="stylesheet" href="{{asset 'css/tamil-alphabet.css'}}">
+    <link rel="stylesheet" href="{{asset 'css/gojri-alphabet.css'}}">
+    <link rel="stylesheet" href="{{asset 'css/gujarati-alphabet.css'}}">
+    <link rel="stylesheet" href="{{asset 'css/water-module.css'}}">
+    <link rel="stylesheet" href="{{asset 'css/nature-moves.css'}}">
+    <link rel="stylesheet" href="{{asset 'css/nature-strokes.css'}}">
+    <link rel="stylesheet" href="{{asset 'css/suttha-muttha.css'}}">
+    <link rel="stylesheet" href="{{asset 'css/nature-education-assessment-framework.css'}}">
+    <link rel="stylesheet" href="{{asset 'css/nature-based-social-emotional-learning.css'}}">
+    <link rel="stylesheet" href="{{asset 'css/children-nature-city.css'}}">
+    <link rel="stylesheet" href="{{asset 'css/communities-of-practice.css'}}">
+    <link rel="stylesheet" href="{{asset 'css/nature-educator.css'}}">
+    <link rel="stylesheet" href="{{asset 'css/game.css'}}">
+    <link rel="stylesheet" href="{{asset 'css/search.css'}}">
+    <link rel="stylesheet" href="{{asset 'css/responsive.css'}}">
+
+    {{{block "styles"}}}
+
+</head>
+
+<body class="{{body_class}}">
+
+    {{> header}}
+
+    <main class="site-main">
+        {{{body}}}
+    </main>
+
+    {{> footer}}
+
+    <script>
+        window.whiteLogo = '{{#if @site.logo}}{{@site.logo}}{{else}}{{asset "logo/main.png"}}{{/if}}';
+        window.blackLogo = '{{#if @custom.second_logo}}{{@custom.second_logo}}{{else}}{{asset "logo/blackmain.png"}}{{/if}}';
+    </script>
+
+    <!-- FIXED JS PATH -->
+    <script src="{{asset 'js/main.js'}}" defer></script>
+
+    <!-- Dynamic Download Parser -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // 1. Existing Metadata-based parser (for items using DOWNLOAD: prefix in meta)
+            const metadataFooters = document.querySelectorAll('.resource-item-footer[data-custom-link^="DOWNLOAD:"]');
+            metadataFooters.forEach(footer => {
+                const linkData = footer.getAttribute('data-custom-link');
+                const cleanData = linkData.replace('DOWNLOAD:', '').trim();
+                const items = cleanData.split(',').map(item => item.trim());
+                populateDropdown(footer, items.map(item => {
+                    const [label, url] = item.split('|').map(s => s.trim());
+                    return { label, url };
+                }));
+            });
+
+            // 2. NEW: Body-content parser (scans .resource-item-desc for links)
+            const bodyParsers = document.querySelectorAll('.resource-item-footer[data-parse-body="true"]');
+            bodyParsers.forEach(footer => {
+                const card = footer.closest('.resource-item-card');
+                const descContainer = card ? card.querySelector('.resource-item-desc') : null;
+                if (!descContainer) return;
+
+                // Find all links in the description
+                const links = descContainer.querySelectorAll('a');
+                const extractedItems = [];
+
+                links.forEach(link => {
+                    let label = link.textContent.trim();
+
+                    // Specific handling for Ghost File Cards
+                    const fileCard = link.closest('.kg-file-card');
+                    if (fileCard) {
+                        const titleEl = fileCard.querySelector('.kg-file-card-title');
+                        if (titleEl) label = titleEl.textContent.trim();
+
+                        // Move the label if it's still empty
+                        if (!label && link.getAttribute('title')) {
+                            label = link.getAttribute('title');
+                        }
+
+                        // Remove the whole card, not just the link
+                        fileCard.remove();
+                    } else {
+                        // Regular link
+                        link.remove();
+                    }
+
+                    if (label && link.href) {
+                        extractedItems.push({ label, url: link.href });
+                    }
+                });
+
+                if (extractedItems.length > 0) {
+                    populateDropdown(footer, extractedItems);
+                }
+            });
+
+            function populateDropdown(footer, items) {
+                const menu = footer.querySelector('.dynamic-menu');
+                const exploreBtn = footer.querySelector('.explore-btn');
+                const downloadContainer = footer.querySelector('.dynamic-download-container');
+                const card = footer.closest('.resource-item-card');
+                const overlayLink = card ? card.querySelector('.overlay-download-link') : null;
+
+                if (items.length > 0 && menu) {
+                    items.forEach(item => {
+                        if (item.label && item.url) {
+                            const a = document.createElement('a');
+                            a.href = item.url;
+                            a.className = 'dropdown-item';
+                            a.setAttribute('download', '');
+                            a.textContent = item.label;
+                            menu.appendChild(a);
+                        }
+                    });
+
+                    // Toggle visibility
+                    if (exploreBtn) exploreBtn.style.display = 'none';
+                    if (downloadContainer) downloadContainer.style.display = 'block';
+                    if (overlayLink) overlayLink.style.display = 'none';
+                }
+            }
+
+            // Handle Dropdown Toggles for Dynamic Menus
+            document.addEventListener('click', function (e) {
+                const btn = e.target.closest('.download-dropdown-btn');
+                if (btn) {
+                    const dropdown = btn.closest('.download-dropdown');
+                    dropdown.classList.toggle('active');
+
+                    // Close other dropdowns
+                    document.querySelectorAll('.download-dropdown').forEach(d => {
+                        if (d !== dropdown) d.classList.remove('active');
+                    });
+
+                    e.stopPropagation();
+                } else {
+                    document.querySelectorAll('.download-dropdown').forEach(d => {
+                        d.classList.remove('active');
+                    });
+                }
+            });
+        });
+    </script>
+
+    {{ghost_foot}}
+
+</body>
+
+</html>

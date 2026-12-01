@@ -1,0 +1,199 @@
+{{!< default}} {{#contentFor "styles" }} <link rel="stylesheet" href="{{asset 'css/resources.css'}}">
+    {{/contentFor}}
+
+    {{#post}} <main class="site-main">
+        {{!-- Illustrations removed for dynamic content --}}
+
+        {{!-- 1. Hero Banner --}}
+        <section class="resources-hero hero-minimal">
+            <div class="container">
+                <div class="resources-hero-content" data-reveal>
+                    <h1 class="resources-hero-title">{{title}}</h1>
+                    <div class="resources-hero-subtitle">
+                        {{content}}
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section (Dynamic) -->
+        {{#get "posts" filter="tag:hash-sec-nothing-about" limit="1"}}
+        {{#foreach posts}}
+        <section class="nothing-about-section" style="padding: 60px 0; background: var(--bg-secondary);">
+            <div class="container">
+                <div class="about-card resource-item-card"
+                    style="background: white; padding: 40px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); min-height: auto;">
+                    <div class="about-content resource-item-desc"
+                        style="font-size: 1.1rem; line-height: 1.7; color: var(--text-primary);">
+                        {{content}}
+                    </div>
+                    <div class="resource-item-footer" data-custom-link="{{url}}" data-parse-body="true"
+                        style="margin-top: 20px;">
+                        <div class="dynamic-download-container" style="display: none;">
+                            <div class="download-dropdown">
+                                <button class="download-dropdown-btn">
+                                    <span>Download</span>
+                                    <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <polyline points="6 9 12 15 18 9"></polyline>
+                                    </svg>
+                                </button>
+                                <div class="dropdown-menu dynamic-menu"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        {{/foreach}}
+        {{/get}}
+
+
+        {{!-- 2. Feature Card Section --}}
+        {{#get "posts" filter="tag:hash-sec-nothing-card" limit="1" include="tags" formats="html"}}
+        {{#foreach posts}}
+        <section class="horizontal-feature-section">
+            <div class="container">
+                <div class="feature-card-horizontal resource-item-card" data-reveal>
+                    <div class="feature-card-image">
+                        {{#if feature_image}}
+                        <img src="{{feature_image}}" alt="{{title}}">
+                        {{else}}
+                        <img src="{{asset " storybooks/storybooks.png"}}" alt="{{title}}">
+                        {{/if}}
+                    </div>
+                    <div class="feature-card-content">
+                        <h2 class="feature-card-title js-dynamic-title">
+                            {{title}}
+                        </h2>
+                        <div class="feature-card-description resource-item-desc">
+                            {{{html}}}
+                        </div>
+
+                        <div class="resource-item-footer" data-custom-link="{{meta_description}}"
+                            data-parse-body="true">
+                            <div class="dynamic-download-container" style="display: none;">
+                                <div class="download-dropdown">
+                                    <button class="download-dropdown-btn">
+                                        <span>Download</span>
+                                        <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                                            stroke-linejoin="round">
+                                            <polyline points="6 9 12 15 18 9"></polyline>
+                                        </svg>
+                                    </button>
+                                    <div class="dropdown-menu dynamic-menu"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        {{/foreach}}
+        {{/get}}
+
+        {{!-- 3. Game Section --}}
+        {{#get "posts" filter="tag:hash-sec-nothing-game" limit="1"}}
+        {{#foreach posts}}
+        <section class="game-promo-section">
+            <div class="container">
+                <div class="game-promo-container" data-reveal>
+                    <div class="game-promo-text">
+                        {{content}}
+                    </div>
+                    <a href="{{#if meta_description}}{{meta_description}}{{else}}/game/{{/if}}" class="btn-game">The
+                        Game</a>
+                </div>
+            </div>
+        </section>
+        {{/foreach}}
+        {{/get}}
+
+
+        {{!-- 4. Educator Note Section (Always Visible) --}}
+        <section class="educator-note-section">
+            <div class="container">
+                <div class="educator-note-card" data-reveal>
+
+                    <div class="educator-content">
+                        <p>
+                            'There’s Nothing There!’ finds its roots in the conversations and interactions during our
+                            two year collaborative Suttha Muttha project with the Fig Tree Learning Center supported by
+                            The Bangalore Sustainability Forum. The Nature Classrooms team and Fig Tree's dedicated
+                            educators (Jane, Sarojini, and Gousia), illustrator and designer Karunya Bhaskar joined
+                            hands, weaving together the little and not-so-little interactions and shared experiences of
+                            nature that they came across along with the students and teachers from government schools in
+                            Silvepura Village, Bengaluru's vibrant and rapidly changing peri-urban landscape.</p><br>
+
+
+
+                        <p>
+                            Based on our trials with the schools we work with, we are in the process of compiling
+                            various nature activity ideas that can compliment the story book and also be used by
+                            teachers in and around their classroom and school spaces. Look out for these on our website!
+                            If you use this book with your students and would like to share your nature activity ideas
+                            with us please get in touch - we would love to trial them out as well!
+                        </p>
+                    </div>
+                    <div class="educator-questions">
+
+                        <ul class="questions-list">
+                            <p style="font-weight: bold;">Authors:</p> Roshni Ravi, Jane Sahi
+
+                            <p style="font-weight: bold;">Design and Illustrations:</p> Karunya Bhaskar
+
+                            <p style="font-weight: bold;">Supported by:</p> The Bangalore Sustainability Forum
+
+                            <p style="font-weight: bold;">In collaboration with:</p> The Fig Tree Learning Center
+
+                            <p style="font-weight: bold;">Languages:</p> English and ಕನ್ನಡ, English and हिन्दी
+
+                            <p style="font-weight: bold;">Translation support (ಕನ್ನಡ):</p> Anu Mothi, Maadhyama Aneka
+                            Pvt. Ltd
+
+                            <p style="font-weight: bold;">Design support (हिन्दी):</p> Janhavi
+
+                            <p style="font-weight: bold;">Translation support (हिन्दी):</p> Nidhi Pal
+
+                            <p style="font-weight: bold;">Additional support (हिन्दी):</p> Mihir Pathak </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // 1. Dynamic Title Splitting (for multiple languages)
+            const dynamicTitles = document.querySelectorAll('.js-dynamic-title');
+            dynamicTitles.forEach(titleEl => {
+                const text = titleEl.textContent.trim();
+                if (text.includes('|')) {
+                    const parts = text.split('|').map(p => p.trim());
+                    titleEl.innerHTML = parts.map(p => `<span>${p}</span>`).join('');
+                }
+            });
+
+            // 2. Scroll Reveal
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('[data-reveal]').forEach(el => {
+                observer.observe(el);
+            });
+        });
+    </script>
+    {{/post}}

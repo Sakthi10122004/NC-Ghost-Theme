@@ -1,0 +1,69 @@
+{{!< default}} {{#contentFor "styles" }} <link rel="stylesheet" href="{{asset 'css/resources.css'}}">
+    {{/contentFor}}
+
+    {{#post}} <main class="site-main">
+
+        {{!-- 1. Hero Banner --}}
+        <section class="resources-hero hero-v2" {{#unless feature_image}}style="background: var(--color-primary);"{{/unless}}>
+            {{#if feature_image}}
+            <div class="resources-hero-bg" style="background-image: url('{{feature_image}}');"></div>
+            <div class="resources-hero-overlay"></div>
+            {{/if}}
+            <div class="container">
+                <div class="resources-hero-content">
+                    <h1 class="resources-hero-title">
+                        <span class="title-bold" style="text-transform: none;">{{title}}</span>
+                    </h1>
+                    <div class="resources-hero-subtitle">
+                        {{content}}
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        {{!-- 2. Our Work - Four Arms Section --}}
+        <section class="four-arms-section">
+            <div class="container">
+                <div class="four-arms-grid">
+                    {{#get "posts" filter="tag:hash-sec-home-our-work" order="published_at asc"}}
+                    {{#foreach posts}}
+                    <div class="arm-card">
+                        <div class="arm-card-bg" style="background-image: url('{{feature_image}}');"></div>
+                        <div class="arm-card-overlay"></div>
+                        <div class="arm-card-content">
+                            <h3 class="arm-card-title">{{title}}</h3>
+                            <p class="arm-card-description">{{excerpt words="40"}}</p>
+                            <a href="{{#if meta_description}}{{meta_description}}{{else}}{{url}}{{/if}}"
+                                class="arm-card-btn">Read More</a>
+                        </div>
+                    </div>
+                    {{/foreach}}
+                    {{else}}
+                    <p>No work areas added yet.</p>
+                    {{/get}}
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('[data-reveal]').forEach(el => {
+                observer.observe(el);
+            });
+        });
+    </script>
+    {{/post}}

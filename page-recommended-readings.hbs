@@ -1,0 +1,70 @@
+{{!< default}} {{#contentFor "styles" }} <link rel="stylesheet" href="{{asset 'css/resources.css'}}">
+    {{/contentFor}}
+
+    {{#post}} <main class="site-main">
+
+        {{!-- 1. Hero Banner --}}
+        <section class="resources-hero hero-minimal">
+            <div class="container">
+                <div class="resources-hero-content" data-reveal>
+                    <h1 class="resources-hero-title">{{title}}</h1>
+                    <div class="resources-hero-subtitle">
+                        {{content}}
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        {{!-- 2. Recommended Reading Grid --}}
+        <section class="site-section">
+            <div class="container">
+                <div class="reading-pill-grid">
+                    {{#get "posts" filter="tag:hash-recommended-reading" order="published_at asc"}}
+                    {{#foreach posts}}
+                    <div class="reading-pill">
+                        <span class="reading-pill-text">
+                            <span class="reading-pill-title">{{title}}</span>
+                            {{#if custom_excerpt}}
+                            <span class="reading-pill-author">by {{custom_excerpt}}</span>
+                            {{/if}}
+                        </span>
+                        <a href="{{meta_description}}" target="_blank" rel="noopener noreferrer" class="reading-pill-button">
+                            Read article
+                            <svg class="reading-pill-icon" viewBox="0 0 24 24" width="16" height="16" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                                <path d="M15 3h6v6" />
+                                <path d="M10 14L21 3" />
+                            </svg>
+                        </a>
+                    </div>
+                    {{/foreach}}
+                    {{else}}
+                    <p>No recommended readings added yet.</p>
+                    {{/get}}
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('[data-reveal]').forEach(el => {
+                observer.observe(el);
+            });
+        });
+    </script>
+    {{/post}}

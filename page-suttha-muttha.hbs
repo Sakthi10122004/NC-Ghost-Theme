@@ -1,0 +1,164 @@
+{{!< default}} {{#post}} <div class="suttha-muttha-page">
+
+    <!-- Hero Section -->
+    <section class="sm-hero"
+        style="background-image: url('{{#if feature_image}}{{feature_image}}{{else}}{{asset "
+        carousel/1.jpg"}}{{/if}}');">
+        <h1>{{title}}</h1>
+        <div class="sm-hero-subtitle">{{content}}</div>
+    </section>
+
+    <!-- About Section (Dynamic) -->
+    {{#get "posts" filter="tag:hash-sec-sm-about" limit="1"}}
+    {{#foreach posts}}
+    <section class="sm-about-section">
+        <div class="sm-about-card">
+            <div class="sm-about-content resource-item-desc">
+                {{content}}
+            </div>
+            <div class="resource-item-footer" data-custom-link="{{url}}" data-parse-body="true"
+                style="margin-top: 20px;">
+                <div class="dynamic-download-container" style="display: none;">
+                    <div class="download-dropdown">
+                        <button class="download-dropdown-btn">
+                            <span>Download</span>
+                            <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </button>
+                        <div class="dropdown-menu dynamic-menu"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    {{/foreach}}
+    {{/get}}
+
+
+    {{!-- The following sections are preserved as hardcoded unless managed via Ghost later --}}
+    <!-- Image Gallery Row 1 -->
+    <section class="sm-image-section">
+        <div class="sm-image-row">
+            <div class="sm-image-item">
+                <img src="{{asset 'images/sm1.png'}}" alt="How do animals eat?">
+                <p class="sm-image-caption">How do animals eat? Students observing cows in a shed near their school to
+                    find the answer.</p>
+            </div>
+            <div class="sm-image-item">
+                <img src="{{asset 'images/sm2.png'}}" alt="Students going on a nature walk">
+                <p class="sm-image-caption">Students going on a nature walk!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Continued Content -->
+    <section class="sm-about-section">
+        <div class="sm-about-card">
+            <div class="sm-about-content">
+                <p>However, these sparsely equipped, small, learning spaces are not without excitement and serendipitous
+                    opportunities to engage with nature though; during one of our school visits we were lucky to observe
+                    a pair of skinks frolic on the sunbathed school steps. The skinks captured the students' attention
+                    and sparked many conversations about the similarity with snakes, superstitious beliefs and questions
+                    about their behaviour. By making meaning of these kinds of serendipitous encounters with myriad
+                    creatures that visit their schools, and then designing and creating relevant and accessible
+                    teaching-learning material, curating stories, songs, and sayings and offering immersive nature
+                    workshops we hope to facilitate deeper connections towards the natural world for teachers and
+                    students.</p>
+
+                <p>We hope that consistent and meaningful experiences, conversations in and about nature will enable
+                    school communities to be more connected to their surroundings (Suttha Muttha) and encourage them to
+                    include nature learning as an integral part of their school culture and ethos.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Goals Section -->
+    <section class="sm-goals-section">
+        <div class="sm-goals-container">
+
+            <!-- Goal 1 -->
+            <div class="sm-goal-card">
+                <div class="sm-goal-number">01</div>
+                <h3 class="sm-goal-title">To provide government schools in peri-urban Bengaluru access to good quality
+                    nature related teaching-learning material</h3>
+                <p class="sm-goal-desc">The creation and distribution of teaching-learning material that reflects local
+                    ecology and biodiversity is likely to increase the richness and diversity of EVS and nature studies
+                    in government school classrooms in the area. This will help teachers transact lessons in EVS as well
+                    as help students better understand concepts through local examples that can be easily observed.</p>
+            </div>
+
+            <!-- Goal Image -->
+            <div class="sm-goal-image-wrapper">
+                <img src="{{asset 'images/sm3.png'}}" alt="Students playing Colours in Nature">
+                <p class="sm-image-caption">Students playing "Colours in Nature", a game designed to observe the variety
+                    of colours that can be found in the natural world</p>
+            </div>
+
+            <!-- Goal 2 -->
+            <div class="sm-goal-card">
+                <div class="sm-goal-number">02</div>
+                <h3 class="sm-goal-title">To increase awareness and curiosity about local ecology and biodiversity</h3>
+                <p class="sm-goal-desc">Good quality, factually and ecologically sound nature learning material has the
+                    potential to inspire and motivate students to be more curious about their surroundings and natural
+                    phenomena around them. Students are likely to ask more questions, experience moments of wonder in
+                    nature and be more open to learning about biodiversity in their immediate surroundings.</p>
+            </div>
+
+            <!-- Goal 3 -->
+            <div class="sm-goal-card">
+                <div class="sm-goal-number">03</div>
+                <h3 class="sm-goal-title">To foster ecological relationships and identities among school communities
+                </h3>
+                <p class="sm-goal-desc">Through classroom discussions, stories, observations, nature immersion workshops
+                    and nature walks around the school(s) we hope to encourage school communities to engage with their
+                    local environments more regularly and meaningfully.</p>
+            </div>
+
+            <!-- Goal 3 Image -->
+            <div class="sm-goal-image-wrapper">
+                <img src="{{asset 'images/sm4.png'}}" alt="Children playing nature games during an immersion workshop">
+                <p class="sm-image-caption">Children playing nature games during an immersion workshop in Silvepura</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Partners & Funders Section -->
+     <!-- Partners Section -->
+    <section class="partners-section">
+
+        <div class="container">
+            <h2 class="partners-title" style="font-size: 50px; margin-bottom: 50px;">Our Partners</h2>
+
+            <div class="partners-grid">
+                {{#get "posts" filter="tag:hash-sec-sm-partners" order="published_at asc"}}
+                {{#foreach posts}}
+                <div class="partner-card">
+                    {{#if feature_image}}
+                    <img src="{{feature_image}}" alt="{{title}}">
+                    {{else}}
+                    <span class="partner-name">{{title}}</span>
+                    {{/if}}
+                </div>
+                {{/foreach}}
+                {{/get}}
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Back to Projects -->
+    <section class="sm-explore-more">
+        <a href="/" class="sm-explore-btn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            Back to Projects
+        </a>
+    </section>
+
+    </div>
+    {{/post}}

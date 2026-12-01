@@ -1,0 +1,184 @@
+<footer class="site-footer">
+    <div class="footer-container">
+        <div class="footer-content">
+            <div class="footer-section footer-brand-section">
+                {{#if @site.logo}}
+                <img src="{{@site.logo}}" alt="{{@site.title}}" class="footer-logo">
+                {{else}}
+                <img src="{{asset 'logo/main.png'}}" alt="{{@site.title}}" class="footer-logo">
+                {{/if}}
+            </div>
+
+            <div class="footer-section">
+                <h3 class="footer-heading">
+                    <svg class="footer-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
+                    </svg>
+                    {{#get "posts" filter="tag:hash-sec-footer-address" limit="1"}}
+                        {{#if posts}}
+                            {{#foreach posts limit="1"}}
+                                {{#if title}}{{title}}{{else}}Address{{/if}}
+                            {{/foreach}}
+                        {{else}}
+                            {{#if @custom.footer_address_heading}}{{@custom.footer_address_heading}}{{else}}Address{{/if}}
+                        {{/if}}
+                    {{/get}}
+                </h3>
+                {{#get "posts" filter="tag:hash-sec-footer-address" limit="1"}}
+                    {{#if posts}}
+                        {{#foreach posts limit="1"}}
+                            <div class="footer-text">{{{content}}}</div>
+                        {{/foreach}}
+                    {{else}}
+                        <p class="footer-text">
+                            {{#if @custom.footer_address_text}}{{@custom.footer_address_text}}{{else}}{{@site.description}}{{/if}}
+                        </p>
+                    {{/if}}
+                {{/get}}
+            </div>
+
+            <div class="footer-section footer-initiative">
+                <p class="footer-text">An Independent Initiative in Collaboration with the <a href="http://www.treeindia.in/" target="_blank" rel="noopener noreferrer">Trust for Environmental Education (TREE)</a></p>
+            </div>
+
+            <div class="footer-section">
+                <h3 class="footer-heading">
+                    {{#get "posts" filter="tag:hash-sec-footer-collaboration" limit="1"}}
+                        {{#if posts}}
+                            {{#foreach posts limit="1"}}
+                                {{#if title}}{{title}}{{else}}Collaboration{{/if}}
+                            {{/foreach}}
+                        {{else}}
+                            {{#if @custom.footer_collaboration_heading}}{{@custom.footer_collaboration_heading}}{{else}}Collaboration{{/if}}
+                        {{/if}}
+                    {{/get}}
+                </h3>
+                <div class="collaboration-box">
+                    {{#get "posts" filter="tag:hash-sec-footer-collaboration" limit="1"}}
+                        {{#if posts}}
+                            {{#foreach posts limit="1"}}
+                                <div class="footer-text">{{{content}}}</div>
+                            {{/foreach}}
+                        {{else}}
+                            <p class="footer-text">
+                                {{#if @custom.footer_collaboration_text}}{{@custom.footer_collaboration_text}}{{else}}An Independent Initiative in Collaboration with the <a href="http://www.treeindia.in/" target="_blank" rel="noopener noreferrer">Trust for Environmental Education (TREE)</a>{{/if}}
+                            </p>
+                        {{/if}}
+                    {{/get}}
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h3 class="footer-heading">
+                    <svg class="footer-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
+                    </svg>
+                    {{#get "posts" filter="tag:hash-sec-footer-contact" limit="1"}}
+                        {{#if posts}}
+                            {{#foreach posts limit="1"}}
+                                {{#if title}}{{title}}{{else}}Contact Us{{/if}}
+                            {{/foreach}}
+                        {{else}}
+                            {{#if @custom.footer_contact_heading}}{{@custom.footer_contact_heading}}{{else}}Contact Us{{/if}}
+                        {{/if}}
+                    {{/get}}
+                </h3>
+                {{#get "posts" filter="tag:hash-sec-footer-contact" limit="1"}}
+                    {{#if posts}}
+                        {{#foreach posts limit="1"}}
+                            <div class="footer-text">{{{content}}}</div>
+                        {{/foreach}}
+                    {{else}}
+                        <p class="footer-text">
+                            {{#if @custom.footer_contact_text}}{{@custom.footer_contact_text}}{{else}}info@natureclassrooms.in{{/if}}
+                        </p>
+                    {{/if}}
+                {{/get}}
+                <div class="footer-social-links">
+                    {{#get "posts" filter="tag:hash-item-footer-social" limit="20" order="published_at asc"}}
+                        {{#if posts}}
+                            {{#foreach posts}}
+                                <a href="{{#if meta_description}}{{meta_description}}{{else}}{{url}}{{/if}}" class="footer-social-link" target="_blank" rel="noopener" aria-label="{{title}}">
+                                    {{#match slug "facebook"}}
+                                        {{> "icons/facebook"}}
+                                    {{else}}
+                                        {{#match slug "twitter"}}
+                                            {{> "icons/twitter"}}
+                                        {{else}}
+                                            {{#match slug "x"}}
+                                                {{> "icons/twitter"}}
+                                            {{else}}
+                                                {{#match slug "instagram"}}
+                                                    {{> "icons/instagram"}}
+                                                {{else}}
+                                                    {{#match slug "linkedin"}}
+                                                        {{> "icons/linkedin"}}
+                                                    {{else}}
+                                                        {{#match slug "youtube"}}
+                                                            {{> "icons/youtube"}}
+                                                        {{else}}
+                                                            {{#match slug "threads"}}
+                                                                {{> "icons/threads"}}
+                                                            {{else}}
+                                                                {{#match slug "tiktok"}}
+                                                                    {{> "icons/tiktok"}}
+                                                                {{else}}
+                                                                    {{#match slug "bluesky"}}
+                                                                        {{> "icons/bluesky"}}
+                                                                    {{else}}
+                                                                        {{#match slug "mastodon"}}
+                                                                            {{> "icons/mastodon"}}
+                                                                        {{else}}
+                                                                            {{#if feature_image}}
+                                                                                <img src="{{feature_image}}" alt="{{title}}" width="20" height="20">
+                                                                            {{else}}
+                                                                                {{> "icons/link"}}
+                                                                            {{/if}}
+                                                                        {{/match}}
+                                                                    {{/match}}
+                                                                {{/match}}
+                                                            {{/match}}
+                                                        {{/match}}
+                                                    {{/match}}
+                                                {{/match}}
+                                            {{/match}}
+                                        {{/match}}
+                                    {{/match}}
+                                </a>
+                            {{/foreach}}
+                        {{else}}
+                            {{#if @site.facebook}}
+                            <a href="{{social_url type="facebook"}}" class="footer-social-link" target="_blank" rel="noopener" aria-label="Facebook">{{> "icons/facebook"}}</a>
+                            {{/if}}
+                            {{#if @site.twitter}}
+                            <a href="{{social_url type="twitter"}}" class="footer-social-link" target="_blank" rel="noopener" aria-label="X">{{> "icons/twitter"}}</a>
+                            {{/if}}
+                        {{/if}}
+                    {{/get}}
+                </div>
+
+                <h3 class="footer-heading footer-quicklinks-heading">{{#if @custom.footer_nav_heading}}{{@custom.footer_nav_heading}}{{else}}Quick Links{{/if}}</h3>
+                <div class="footer-text">
+                    {{navigation type="secondary"}}
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            {{#get "posts" filter="tag:hash-sec-footer-bottom" limit="1"}}
+                {{#if posts}}
+                    {{#foreach posts limit="1"}}
+                        {{#if content}}
+                            {{{content}}}
+                        {{else}}
+                            <p>&copy; {{date format="YYYY"}} {{@site.title}}. All rights reserved.</p>
+                        {{/if}}
+                    {{/foreach}}
+                {{else}}
+                    <p>&copy; {{date format="YYYY"}} {{@site.title}}. All rights reserved.</p>
+                {{/if}}
+            {{/get}}
+        </div>
+    </div>
+</footer>

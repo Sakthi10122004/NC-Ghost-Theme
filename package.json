@@ -1,0 +1,71 @@
+{
+  "name": "nature-classrooms",
+  "scripts": {
+    "dev": "node server.js",
+    "zip": "zip -r nature-classrooms-theme.zip . -x \"node_modules/*\" \"*.git*\" \"*.DS_Store*\" \"server.js\" \".ghostignore\" \"assets/files/*\" \"*.zip\" \"assets/about/*\" \"assets/activities/*\" \"assets/alphabets/*\" \"assets/anchor/*\" \"assets/bingos/*\" \"assets/bt/*\" \"assets/capacity/*\" \"assets/carousel/*\" \"assets/fourarms/*\" \"assets/gj/*\" \"assets/gojri/*\" \"assets/hh/*\" \"assets/home/*\" \"assets/ka/*\" \"assets/mod/*\" \"assets/modules/*\" \"assets/naturalhistory/*\" \"assets/nbsel/*\" \"assets/ncmedia/*\" \"assets/neaf/*\" \"assets/ourapproach/*\" \"assets/outreach/*\" \"assets/pp/*\" \"assets/research/*\" \"assets/resourcecreation/*\" \"assets/sb/*\" \"assets/sm/*\" \"assets/storybooks/*\" \"assets/ta/*\""
+  },
+  "version": "1.0.0",
+  "description": "Production-ready Ghost theme for Nature Classrooms",
+  "author": {
+    "name": "Nature Classrooms",
+    "email": "info@natureclassrooms.in"
+  },
+  "engines": {
+    "ghost": ">=5.0.0"
+  },
+  "license": "MIT",
+  "keywords": [
+    "ghost-theme",
+    "nature-classrooms",
+    "education"
+  ],
+  "config": {
+    "posts_per_page": 12,
+    "card_assets": true,
+    "custom": {
+      "second_logo": {
+        "type": "image",
+        "description": "Alternate logo used on light backgrounds"
+      },
+      "footer_address_heading": {
+        "type": "text",
+        "default": "Address",
+        "description": "Footer heading for address block"
+      },
+      "footer_address_text": {
+        "type": "text",
+        "default": "Flat No.1, First Floor, #339, 1st Cross Rd, Canara Bank Layout, Rajiv Gandhi Nagar, Kodigehalli, Bengaluru, Karnataka - 560097, India",
+        "description": "Footer address line"
+      },
+      "footer_collaboration_heading": {
+        "type": "text",
+        "default": "Collaboration",
+        "description": "Footer heading for collaboration block"
+      },
+      "footer_collaboration_text": {
+        "type": "text",
+        "default": "A Programme in Collaboration with Youth Conservation Action Network (YouCAN)",
+        "description": "Footer collaboration text"
+      },
+      "footer_contact_heading": {
+        "type": "text",
+        "default": "Contact Us",
+        "description": "Footer heading for contact block"
+      },
+      "footer_contact_text": {
+        "type": "text",
+        "default": "info@natureclassrooms.in",
+        "description": "Footer contact text"
+      },
+      "footer_nav_heading": {
+        "type": "text",
+        "default": "Quick Links",
+        "description": "Footer heading for secondary navigation"
+      }
+    }
+  },
+  "dependencies": {
+    "express": "^5.2.1",
+    "express-hbs": "^2.5.0"
+  }
+}
